@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11101d">
+<title>Содержимое МТ — Форум</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" id="homeLink"><span class="brand-mark">МТ</span><span><b>Содержимое МТ</b><small>Форум игрового сообщества</small></span></a>
+  <nav><button class="navlink active" data-view="home">Форум</button><button class="navlink" data-view="search">Поиск</button></nav>
+  <div class="account" id="accountArea"><button class="btn ghost" id="loginOpen">Войти</button><button class="btn primary" id="registerOpen">Регистрация</button></div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div><div class="eyebrow">СООБЩЕСТВО • ОБСУЖДЕНИЯ • НОВОСТИ</div><h1>Форум <span>Содержимое МТ</span></h1><p>Место для общения, обсуждений и полезных материалов игрового сообщества.</p></div>
+    <div class="hero-stats"><div><b id="statTopics">—</b><small>Тем</small></div><div><b id="statPosts">—</b><small>Сообщений</small></div><div><b id="statMembers">—</b><small>Участников</small></div></div>
+  </section>
+  <div class="notice" id="setupNotice"><b>Первый запуск:</b> подключите Supabase в файле <code>config.js</code>, затем выполните <code>supabase-schema.sql</code> в SQL Editor вашего проекта. Инструкция — в README.</div>
+  <div class="layout">
+    <section class="content">
+      <div class="section-head"><div><div class="eyebrow">ОБЩЕНИЕ</div><h2 id="pageTitle">Категории форума</h2></div><button class="btn primary" id="newTopicBtn">＋ Создать тему</button></div>
+      <div id="viewHome">
+        <div id="categories" class="categories"><div class="loading">Загружаем разделы…</div></div>
+      </div>
+      <div id="viewSearch" class="hidden">
+        <div class="searchbar"><input id="searchInput" placeholder="Название темы или текст сообщения…"><button class="btn primary" id="searchBtn">Найти</button></div>
+        <div id="searchResults"></div>
+      </div>
+      <div id="viewThreads" class="hidden">
+        <button class="backlink" id="backCategories">← Все разделы</button><div id="threadList"></div>
+      </div>
+      <div id="viewThread" class="hidden">
+        <button class="backlink" id="backThreads">← К темам</button><div id="threadDetail"></div>
+      </div>
+      <div id="viewProfile" class="hidden"><div id="profileDetail"></div></div>
+    </section>
+    <aside class="sidebar">
+      <div class="side-card"><h3>Аккаунт</h3><div id="sideAccount"><p class="muted">Войдите, чтобы создавать темы и отвечать.</p></div></div>
+      <div class="side-card"><h3>Правила сообщества</h3><ul class="rules"><li>Уважайте других участников.</li><li>Не публикуйте личные данные.</li><li>Не размещайте спам и вредоносные ссылки.</li><li>Используйте подходящие разделы.</li></ul></div>
+      <div class="side-card"><h3>Информация</h3><p class="muted">Независимый форум сообщества. Не является официальным сайтом Matreshka RP.</p><div class="online"><i></i> Форум готов к работе</div></div>
+    </aside>
+  </div>
+  <footer>© <span id="year"></span> Содержимое МТ · Форум сообщества</footer>
+</main>
+
+<div class="modal hidden" id="authModal"><div class="modal-box"><button class="close" data-close="authModal">×</button><div class="eyebrow">АККАУНТ</div><h2 id="authTitle">Войти</h2><form id="authForm"><label>Email<input type="email" id="authEmail" required autocomplete="email"></label><label>Пароль<input type="password" id="authPassword" required minlength="6" autocomplete="current-password"></label><label id="usernameLabel" class="hidden">Имя пользователя<input id="authUsername" minlength="3" maxlength="24"></label><button class="btn primary full" id="authSubmit">Войти</button><p class="form-note" id="authMessage"></p></form><button class="text-btn" id="authSwitch">Нет аккаунта? Зарегистрироваться</button></div></div>
+
+<div class="modal hidden" id="topicModal"><div class="modal-box"><button class="close" data-close="topicModal">×</button><div class="eyebrow">НОВАЯ ПУБЛИКАЦИЯ</div><h2>Создать тему</h2><form id="topicForm"><label>Раздел<select id="topicCategory" required></select></label><label>Заголовок<input id="topicTitle" maxlength="120" required placeholder="О чём хотите рассказать?"></label><label>Сообщение<textarea id="topicBody" rows="7" maxlength="12000" required placeholder="Напишите первое сообщение темы…"></textarea></label><button class="btn primary full">Опубликовать тему</button><p class="form-note" id="topicMessage"></p></form></div></div>
+
+<div class="modal hidden" id="replyModal"><div class="modal-box"><button class="close" data-close="replyModal">×</button><div class="eyebrow">ОТВЕТ В ТЕМЕ</div><h2>Написать ответ</h2><form id="replyForm"><label>Сообщение<textarea id="replyBody" rows="6" maxlength="12000" required></textarea></label><button class="btn primary full">Отправить ответ</button><p class="form-note" id="replyMessage"></p></form></div></div>
+<div class="toast" id="toast"></div>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
